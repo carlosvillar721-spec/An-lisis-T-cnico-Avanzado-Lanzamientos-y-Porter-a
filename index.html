@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis Táctico: Lanzamientos y Portería - Edición Juvenil</title>
+    
+    <!-- Configuración PWA -->
+    <meta name="theme-color" content="#1d4ed8">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Manifest embebido mediante Data URI -->
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkFuYWxpc2lzIFRlY25pY28gSm92ZW5lcyIsCiAgInNob3J0X25hbWUiOiAiQmFsb25tYW5vSm92ZW5lcyIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6IiNmOGZhZmMiLAogICJ0aGVtZV9jb2xvciI6IiMxZDRlZDgiCn0=">
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-claro: #f8fafc;       /* Fondo general limpio y claro */
+            --bg-blanco: #ffffff;      /* Fondo de tarjetas para contraste */
+            --azul-deportivo: #1d4ed8; /* Azul principal de alta visibilidad */
+            --naranja-energia: #ea580c;/* Naranja para resaltar */
+            --texto-oscuro: #0f172a;   /* Negro profundo para lectura perfecta */
+            --texto-mutado: #475569;   /* Gris oscuro para descripciones */
+            --gris-borde: #e2e8f0;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        body {
+            background-color: var(--bg-claro);
+            color: var(--texto-oscuro);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--texto-oscuro);
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -50px; left: 0;
+            background: var(--naranja-energia);
+            color: #ffffff; padding: 10px; z-index: 100;
+            font-weight: bold; transition: top 0.2s;
+        }
+        .skip-link:focus { top: 0; }
+
+        /* HERO EN TONOS CLAROS */
+        .hero-jovenes {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            padding: 60px 0;
+            border-bottom: 4px solid var(--azul-deportivo);
+            text-align: center;
+        }
+
+        .badge-deportivo {
+            background: var(--azul-deportivo);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* ========================================================
+           EFECTOS HOVER PRISMIC (CRITERIO DIDÁCTICO Y ELEGANTE)
+           ======================================================== */
+        
+        /* 1. Títulos con línea expansiva automática */
+        .titulo-animado {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+            padding-bottom: 8px;
+        }
+        .titulo-animado::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 45px; height: 4px;
+            background: var(--naranja-energia);
+            transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .titulo-animado:hover::after {
+            width: 100%;
+        }
+
+        /* 2. Tarjetas con efecto Pop, Elevación y Borde de Color */
+        .card-deportiva {
+            background: var(--bg-blanco);
+            border: 2px solid var(--gris-borde);
+            border-radius: 16px;
+            padding: 26px;
+            height: 100%;
+            box-shadow: 0 4px 6px rgba(15, 23, 42, 0.05);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+        .card-deportiva:hover {
+            transform: translateY(-6px);
+            border-color: var(--azul-deportivo);
+            box-shadow: 0 16px 24px rgba(29, 78, 216, 0.12);
+        }
+
+        /* PIZARRA TÁCTICA CLARA Y SÚPER ENTENDIBLE */
+        .pizarra-contenedor {
+            background: var(--bg-blanco);
+            border: 2px solid var(--gris-borde);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .cancha-clara-svg {
+            width: 100%;
+            max-height: 260px;
+            background: #fef08a; /* Fondo amarillo/crema suave de alta visibilidad para las líneas */
+            border-radius: 10px;
+            border: 2px solid var(--azul-deportivo);
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* 3. Botones de la Trivia con Efecto Hover Deslizable */
+        .btn-opcion-clara {
+            position: relative;
+            background: var(--bg-blanco);
+            border: 2px solid var(--gris-borde);
+            color: var(--texto-oscuro);
+            width: 100%; text-align: left;
+            padding: 14px; margin-bottom: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            z-index: 1;
+            overflow: hidden;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .btn-opcion-clara::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--azul-deportivo);
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: -1;
+        }
+        .btn-opcion-clara:hover:not([disabled]) {
+            color: #ffffff;
+            transform: translateX(6px);
+        }
+        .btn-opcion-clara:hover:not([disabled])::before {
+            transform: translateX(0);
+        }
+        
+        /* Estados de respuesta */
+        .btn-opcion-clara.correct-style { background: var(--success) !important; color: white !important; border-color: var(--success) !important; }
+        .btn-opcion-clara.wrong-style { background: var(--danger) !important; color: white !important; border-color: var(--danger) !important; }
+
+        /* Pestañas de Navegación Claras */
+        .nav-pills .nav-link {
+            color: var(--texto-mutado);
+            font-weight: 600;
+            border: 2px solid var(--gris-borde);
+            margin-right: 10px;
+            background: var(--bg-blanco);
+        }
+        .nav-pills .nav-link.active {
+            background-color: var(--azul-deportivo) !important;
+            color: #ffffff !important;
+            border-color: var(--azul-deportivo);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#contenido-tactico" class="skip-link">Saltar al contenido de la ficha</a>
+
+    <!-- ENCABEZADO DE LA PÁGINA (HERO) -->
+    <header class="hero-jovenes">
+        <div class="container">
+            <div class="mb-2"><span class="badge-deportivo">Ficha de Especialización Táctica</span></div>
+            <h1 class="display-5 mt-2 mb-3">Análisis Técnico Avanzado:<br><span style="color: var(--azul-deportivo);">Lanzamientos y Portería</span></h1>
+            <p class="text-secondary mx-auto mb-0" style="max-width: 600px; font-size: 1.05rem; color: var(--texto-mutado) !important;">
+                Estudio interactivo sobre las variaciones biomecánicas del disparo y las metodologías de reacción del guardameta en situaciones de alta competencia.
+            </p>
+        </div>
+    </header>
+
+    <!-- CUERPO PRINCIPAL -->
+    <main id="contenido-tactico" class="container my-5" style="max-width: 950px;">
+        
+        <!-- SECCIÓN 1: BIOMECÁNICA DE LANZAMIENTOS -->
+        <section class="mb-5">
+            <h2 class="h4 titulo-animado">1. Variaciones Técnicas de Lanzamiento</h2>
+            <p class="text-muted mb-4" style="font-size: 0.95rem;">Pasa el cursor sobre las tarjetas interactivas para analizar los requisitos físicos de cada tipo de ejecución.</p>
+            
+            <div class="row g-4">
+                <!-- Tarjeta 1 -->
+                <div class="col-md-4">
+                    <article class="card-deportiva">
+                        <span class="d-block mb-2 text-uppercase fw-bold" style="color: var(--azul-deportivo); font-size: 0.8rem;">Ataque en Altura</span>
+                        <h3 class="h5 mb-2">Lanzamiento en Suspensión</h3>
+                        <p class="text-secondary small mb-0" style="color: var(--texto-mutado);">
+                            El jugador realiza la carrera reglamentaria y salta verticalmente con potencia. El objetivo es ganar la máxima altitud en el aire para superar el bloqueo de los brazos de la defensa por lo alto, soltando el balón con fuerza antes de volver a tocar el suelo.
+                        </p>
+                    </article>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="col-md-4">
+                    <article class="card-deportiva">
+                        <span class="d-block mb-2 text-uppercase fw-bold" style="color: var(--naranja-energia); font-size: 0.8rem;">Estabilidad y Amago</span>
+                        <h3 class="h5 mb-2">Lanzamiento en Apoyo</h3>
+                        <p class="text-secondary small mb-0" style="color: var(--texto-mutado);">
+                            Esta ejecución se realiza manteniendo al menos un pie firmemente sobre la superficie del terreno. Al asegurar este punto de apoyo, el atacante tiene el equilibrio necesario para amagar el disparo, engañar al portero y cambiar la trayectoria del tiro a último segundo.
+                        </p>
+                    </article>
+                </div>
+                <!-- Tarjeta 3 -->
+                <div class="col-md-4">
+                    <article class="card-deportiva">
+                        <span class="d-block mb-2 text-uppercase fw-bold" style="color: var(--danger); font-size: 0.8rem;">Factor Sorpresa</span>
+                        <h3 class="h5 mb-2">Lanzamiento de Cadera</h3>
+                        <p class="text-secondary small mb-0" style="color: var(--texto-mutado);">
+                            Un tiro rápido y de trayectoria baja muy efectivo. El jugador esconde la pelota detrás de su cuerpo y ejecuta un látigo a la altura de su cintura, utilizando a los defensores como una pantalla física para obstruir la visión del guardameta rival.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: LA CANCHA VECTORIAL TOTALMENTE LEGIBLE -->
+        <section class="mb-5">
+            <h2 class="h4 titulo-animado">2. Delimitación de Líneas en la Zona de Gol</h2>
+            <p class="text-muted mb-4" style="font-size: 0.95rem;">Mapa táctico enfocado en el área de gol ofensiva. El contraste de colores permite identificar con claridad cada regla del espacio de juego.</p>
+            
+            <div class="pizarra-contenedor">
+                <!-- CANCHA EN FONDO CLARO CON LETRAS NEGRAS EN MÁXIMO CONTRASTE -->
+                <svg viewBox="0 0 400 200" class="cancha-clara-svg">
+                    <!-- Líneas perimetrales del campo -->
+                    <line x1="20" y1="10" x2="20" y2="190" stroke="var(--azul-deportivo)" stroke-width="2.5"/>
+                    <line x1="20" y1="10" x2="220" y2="10" stroke="var(--azul-deportivo)" stroke-width="2"/>
+                    <line x1="20" y1="190" x2="220" y2="190" stroke="var(--azul-deportivo)" stroke-width="2"/>
+                    
+                    <!-- Línea del Medio Campo -->
+                    <line x1="220" y1="10" x2="220" y2="190" stroke="var(--azul-deportivo)" stroke-width="2"/>
+                    
+                    <!-- ÁREA DE PORTERÍA (Línea Continua Azul Marino de 6 metros) -->
+                    <path d="M 20,40 L 40,40 A 60,60 0 0,1 80,100 A 60,60 0 0,1 40,160 L 20,160" fill="rgba(29, 78, 216, 0.08)" stroke="var(--azul-deportivo)" stroke-width="3"/>
+                    
+                    <!-- LÍNEA DE GOLPE FRANCO (Línea Discontinua Naranja de 9 metros) -->
+                    <path d="M 20,15 L 50,15 A 85,85 0 0,1 105,100 A 85,85 0 0,1 50,185 L 20,185" fill="none" stroke="var(--naranja-energia)" stroke-width="2.5" stroke-dasharray="6,4"/>
+                    
+                    <!-- PUNTO DE PENALTI (Línea Negra Gruesa de 7 metros) -->
+                    <line x1="90" y1="92" x2="90" y2="108" stroke="var(--texto-oscuro)" stroke-width="4"/>
+                    
+                    <!-- Recuadro de la Portería -->
+                    <rect x="4" y="85" width="16" height="30" fill="rgba(220, 38, 38, 0.2)" stroke="var(--danger)" stroke-width="2"/>
+
+                    <!-- TEXTOS GRANDES EN NEGRO PROFUNDO (LEGIBILIDAD GARANTIZADA) -->
+                    <text x="26" y="104" fill="var(--texto-oscuro)" font-family="'Space Grotesk'" font-size="9" font-weight="bold">ÁREA 6m</text>
+                    <text x="96" y="88" fill="var(--texto-oscuro)" font-family="'Space Grotesk'" font-size="9" font-weight="bold">LÍNEA 7m</text>
+                    <text x="112" y="145" fill="var(--naranja-energia)" font-family="'Space Grotesk'" font-size="9" font-weight="bold">GOLPE FRANCO 9m</text>
+                    <text x="230" y="105" fill="var(--azul-deportivo)" font-family="'Inter'" font-size="10" font-weight="bold">Centro de Cancha</text>
+                </svg>
+                
+                <div class="row g-3 mt-3 text-center" style="font-size: 0.95rem; color: var(--texto-oscuro);">
+                    <div class="col-md-4">🔵 <strong>Línea de 6 metros:</strong> Zona exclusiva del portero; ningún jugador de campo puede pisarla de forma activa.</div>
+                    <div class="col-md-4">⬛ <strong>Línea de 7 metros:</strong> Ubicación reglamentaria para la ejecución del tiro de penalti.</div>
+                    <div class="col-md-4">🟠 <strong>Línea de 9 metros:</strong> Trazo discontinuo desde donde se reanuda el juego tras una falta.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: EL PORTERO (TABS CLAROS DE ALTA VISIBILIDAD) -->
+        <section class="mb-5">
+            <h2 class="h4 titulo-animado">3. El Rol Determinante del Portero</h2>
+            
+            <div class="p-4 rounded-4 shadow-sm" style="background: var(--bg-blanco); border: 2px solid var(--gris-borde);">
+                <p class="text-muted small mb-4">De su desempeño depende directamente la seguridad defensiva global del equipo. Selecciona una pestaña para analizar sus perfiles:</p>
+                
+                <!-- Menú de pestañas claro -->
+                <div class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                    <button class="nav-link active" id="pills-perfil-tab" data-bs-toggle="pill" data-bs-target="#pills-perfil" type="button" role="tab" aria-selected="true">Perfil de Rendimiento</button>
+                    <button class="nav-link" id="pills-penalti-tab" data-bs-toggle="pill" data-bs-target="#pills-penalti" type="button" role="tab" aria-selected="false">La Acción desde los 7m</button>
+                </div>
+                
+                <!-- Cuerpo informativo con texto negro y claro -->
+                <div class="tab-content pt-2" id="pills-tabContent" style="font-size: 1rem; color: var(--texto-oscuro);">
+                    <div class="tab-pane fade show active" id="pills-perfil" role="tabpanel" aria-labelledby="pills-perfil-tab">
+                        <p>Un guardameta de alto nivel debe combinar cualidades físicas esenciales: <strong>agilidad extrema, gran velocidad de reacción, excelentes reflejos y una absoluta sangre fría</strong> bajo la portería.</p>
+                        <p class="mb-0">Además, posee un papel fundamental en el inicio del contraataque debido a su visión de juego integral: casi todas las transiciones ofensivas rápidas nacen directamente de sus manos.</p>
+                    </div>
+                    <div class="tab-pane fade" id="pills-penalti" role="tabpanel" aria-labelledby="pills-penalti-tab">
+                        <h4 class="h6 mb-2 fw-bold text-danger">Acción Crítica del Partido:</h4>
+                        <p class="mb-0">La jugada más importante y de mayor exigencia psicológica es el penalti. El guardameta debe defender el lanzamiento directo de <strong>7 metros</strong>, posicionándose velozmente en un espacio reducido para cerrar los ángulos de disparo frente al rival.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: TRIVIA INTERACTIVA (TOTALMENTE LEGIBLE) -->
+        <section class="mb-5">
+            <div class="p-4 rounded-4" style="background: #f0fdf4; border: 2px solid #bbf7d0;">
+                <div class="row align-items-center">
+                    <div class="col-lg-5 mb-4 mb-lg-0">
+                        <h2 class="h4 mb-3" style="color: #166534;">Test de Comprensión Táctica</h2>
+                        <p class="text-secondary small">Responde las preguntas interactivas para comprobar tus conocimientos sobre las mecánicas del juego.</p>
+                        <div class="h5 mt-3">Marcador Actual: <span id="puntos-registro" class="text-dark fw-bold">0</span> / 3 Aciertos</div>
+                        <button id="btn-reset-tecnico" class="btn btn-sm btn-dark mt-3 d-none" onclick="reiniciarTrivia()">Volver a Evaluar</button>
+                    </div>
+                    <div class="col-lg-7">
+                        <div id="contenedor-quiz-jovenes"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <footer class="text-center py-4 bg-white text-muted" style="border-top: 2px solid var(--gris-borde); font-size: 0.9rem;">
+        <div class="container">
+            <p class="mb-1 text-dark">Desarrollado por: <strong>Carlos Santos Villar Herrera</strong></p>
+            <p class="mb-0">Universidad Tecnológica del Perú (UTP) · 2026</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const preguntasFicha = [
+            { pt: "¿Qué ventaja mecánica ofrece el lanzamiento en Apoyo?", op: ["A) Brinda la estabilidad necesaria para amagar el disparo y rectificar la dirección corporal", "B) Permite saltar por encima del bloque defensivo ganando altura aérea", "C) Elimina la necesidad reglamentaria de controlar el esférico con las yemas"], co: 0 },
+            { pt: "¿Por qué se considera que las transiciones ofensivas nacen de las manos del portero?", op: ["A) Porque el guardameta tiene autorizado correr libremente por toda la cancha", "B) Porque cuenta con una visión de juego integral para habilitar contraataques rápidos", "C) Por ser el integrante con menor envergadura y fuerza física del plantel"], co: 1 },
+            { pt: "¿Cuál es el objetivo estratégico al realizar un lanzamiento de Cadera?", op: ["A) Lograr la máxima suspensión vertical superando los brazos de la defensa", "B) Utilizar el cuerpo del defensor como pantalla para tapar la visual del arquero", "C) Ejecutar un saque reglamentario desde la línea exterior de los 9 metros"], co: 1 }
+        ];
+
+        let aciertos = 0; let contestadas = 0;
+
+        function cargarQuizJovenes() {
+            const cont = document.getElementById('contenedor-quiz-jovenes'); cont.innerHTML = "";
+            preguntasFicha.forEach((item, i) => {
+                let botonesHTML = "";
+                item.op.forEach((opcion, idx) => {
+                    botonesHTML += `<button class="btn-opcion-clara" onclick="evaluarQuizJoven(this, ${i}, ${idx})">${opcion}</button>`;
+                });
+                cont.innerHTML += `
+                    <div class="mb-3 p-3 bg-white rounded-4 shadow-sm" style="border: 1px solid var(--gris-borde);">
+                        <h4 class="h6 text-dark mb-2 fw-bold">${i + 1}. ${item.pt}</h4>
+                        <div>${botonesHTML}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function evaluarQuizJoven(boton, pregIdx, opcIdx) {
+            const correctoIndex = preguntasFicha[pregIdx].co;
+            const bloqueBotones = boton.parentElement.querySelectorAll('.btn-opcion-clara');
+            bloqueBotones.forEach(b => b.disabled = true);
+
+            if(opcIdx === correctoIndex) {
+                boton.classList.add('correct-style'); aciertos++;
+                document.getElementById('puntos-registro').innerText = aciertos;
+            } else {
+                boton.classList.add('wrong-style');
+                bloqueBotones[correctoIndex].classList.add('correct-style');
+            }
+            contestadas++;
+            if(contestadas === preguntasFicha.length) {
+                document.getElementById('btn-reset-tecnico').classList.remove('d-none');
+            }
+        }
+
+        function reiniciarTrivia() {
+            aciertos = 0; contestadas = 0;
+            document.getElementById('puntos-registro').innerText = aciertos;
+            document.getElementById('btn-reset-tecnico').classList.add('d-none');
+            cargarQuizJovenes();
+        }
+
+        document.addEventListener('DOMContentLoaded', cargarQuizJovenes);
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const sw = `self.addEventListener('install', e => self.skipWaiting()); self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => new Response("Offline"))));`;
+                const blob = new Blob([sw], { type: 'application/javascript' });
+                navigator.serviceWorker.register(URL.createObjectURL(blob));
+            });
+        }
+    </script>
+</body>
+</html>
